@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Royal Cake Paradise{% endblock %}
+
+{% block content %}
+<section class="container">
+    <div style="text-align: center; margin: 3rem 0;">
+        <h2>Contact Us</h2>
+        <p>We'd love to hear from you. Reach out for custom orders or inquiries.</p>
+    </div>
+
+    <div class="form-container">
+        <form method="POST">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" class="form-control" required></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+        </form>
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem;">
+        <h3>Visit Us</h3>
+        <p><strong>Owner:</strong> Hanitha Shree</p>
+        <p>Kumbakonam, Tamil Nadu</p>
+        <p><strong>Phone:</strong> 7305370248</p>
+        <p><strong>WhatsApp:</strong> 7305370248</p>
+        <p><a href="https://instagram.com/royal_cake_paradise" target="_blank"
+                style="color: #E1306C; text-decoration: none; font-weight: bold;">
+                <i class="fab fa-instagram"></i> Follow us on Instagram
+            </a></p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to Royal Cake Paradise</h1>
+        <p>Experience the Taste of Royalty</p>
+        <a href="{{ url_for('menu') }}" class="btn">View Menu</a>
+    </div>
+</section>
+
+<section class="container" style="padding: 4rem 2rem; text-align: center;">
+    <h2>Our Features</h2>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem;">
+        <div
+            style="flex: 1; min-width: 250px; padding: 2rem; background: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <i class="fas fa-birthday-cake" style="font-size: 3rem; color: #d4af37; margin-bottom: 1rem;"></i>
+            <h3>Freshly Baked</h3>
+            <p>Every cake is baked fresh to order using the finest ingredients.</p>
+        </div>
+        <div
+            style="flex: 1; min-width: 250px; padding: 2rem; background: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <i class="fas fa-star" style="font-size: 3rem; color: #d4af37; margin-bottom: 1rem;"></i>
+            <h3>Premium Quality</h3>
+            <p>We use only premium chocolates, nuts, and fresh cream.</p>
+        </div>
+        <div
+            style="flex: 1; min-width: 250px; padding: 2rem; background: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <i class="fas fa-truck" style="font-size: 3rem; color: #d4af37; margin-bottom: 1rem;"></i>
+            <h3>Home Delivery</h3>
+            <p>Safe and fast delivery to your doorstep in Kumbakonam.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="padding: 2rem; background: #fff;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h2>What Our Customers Say</h2>
+        <p>Real love from real people</p>
+    </div>
+    <div style="display: flex; gap: 2rem; overflow-x: auto; padding-bottom: 1rem;">
+        <div
+            style="flex: 0 0 300px; background: #f9f9f9; padding: 1.5rem; border-radius: 10px; border-left: 5px solid #d4af37;">
+            <p style="font-style: italic; margin-bottom: 1rem;">"The customized bento cake for my anniversary was
+                perfect! Tasted as good as it looked."</p>
+            <h4 style="color: #2c0e37;">- Priyanka S.</h4>
+            <span style="color: #f1c40f;">★★★★★</span>
+        </div>
+        <div
+            style="flex: 0 0 300px; background: #f9f9f9; padding: 1.5rem; border-radius: 10px; border-left: 5px solid #d4af37;">
+            <p style="font-style: italic; margin-bottom: 1rem;">"Best brownies in Kumbakonam. The Biscoff one is my
+                absolute favorite!"</p>
+            <h4 style="color: #2c0e37;">- Karthik M.</h4>
+            <span style="color: #f1c40f;">★★★★★</span>
+        </div>
+        <div
+            style="flex: 0 0 300px; background: #f9f9f9; padding: 1.5rem; border-radius: 10px; border-left: 5px solid #d4af37;">
+            <p style="font-style: italic; margin-bottom: 1rem;">"Ordered a Red Velvet cake last minute and they
+                delivered within 3 hours. Super fresh!"</p>
+            <h4 style="color: #2c0e37;">- Anitha R.</h4>
+            <span style="color: #f1c40f;">★★★★★</span>
+        </div>
+    </div>
+</section>
+
+<section style="background: #f8f8f8; padding: 4rem 2rem; text-align: center;">
+    <h2>About Us</h2>
+    <p style="max-width: 800px; margin: 2rem auto; font-size: 1.1rem; line-height: 1.8;">
+        At Royal Cake Paradise, we believe in making every celebration sweeter.
+        Founded by <strong style="color: #2c0e37;">Hanitha Shree</strong>, our bakery specializes in custom cakes,
+        decadent brownies, and cute bento cakes.
+        We are passionate about quality and taste, ensuring every bite is a delightful experience.
+    </p>
+    <a href="{{ url_for('contact') }}" class="btn btn-outline">Contact Us</a>
+</section>
+{% endblock %}

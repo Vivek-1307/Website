@@ -1,0 +1,365 @@
+{% extends 'base.html' %}
+
+{% block title %}Menu - Royal Cake Paradise{% endblock %}
+
+{% block content %}
+<section class="container">
+    <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+        <!-- Left Sidebar Filters -->
+        <aside id="filterSidebar"
+            style="flex: 0 0 250px; text-align: left; background: #fdfaf5; padding: 1.5rem; border-radius: 15px; max-height: calc(100vh - 120px); overflow-y: auto; position: sticky; top: 100px;">
+            <style>
+                #filterSidebar::-webkit-scrollbar {
+                    width: 6px;
+                }
+
+                #filterSidebar::-webkit-scrollbar-track {
+                    background: #f1f1f1;
+                    border-radius: 10px;
+                }
+
+                #filterSidebar::-webkit-scrollbar-thumb {
+                    background: #d4af37;
+                    /* Royal Gold */
+                    border-radius: 10px;
+                }
+
+                #filterSidebar::-webkit-scrollbar-thumb:hover {
+                    background: #2c0e37;
+                    /* Deep Royal Purple */
+                }
+            </style>
+            <h3
+                style="color: #2c0e37; border-bottom: 2px solid #d4af37; padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+                Filters</h3>
+
+            <!-- Search Inside Sidebar -->
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Search</label>
+                <input type="text" id="searchInput" onkeyup="filterProducts()" placeholder="Search cakes..."
+                    style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ddd; outline: none;">
+            </div>
+
+            <!-- Price Sort -->
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Sort by Price</label>
+                <select id="priceSort" onchange="filterProducts()"
+                    style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                    <option value="none">Recommended</option>
+                    <option value="lowHigh">Low to High</option>
+                </select>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Price Range</label>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="cursor: pointer;"><input type="checkbox" name="priceRange" value="100-500"
+                            onchange="filterProducts()"> ₹100 - ₹500</label>
+                    <label style="cursor: pointer;"><input type="checkbox" name="priceRange" value="500-1000"
+                            onchange="filterProducts()"> ₹500 - ₹1000</label>
+                    <label style="cursor: pointer;"><input type="checkbox" name="priceRange" value="1000-2000"
+                            onchange="filterProducts()"> ₹1000 - ₹2000</label>
+                    <label style="cursor: pointer;"><input type="checkbox" name="priceRange" value="2000-5000"
+                            onchange="filterProducts()"> ₹2000+</label>
+                </div>
+            </div>
+
+            <!-- Flavor Filter -->
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Flavor</label>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="cursor: pointer;"><input type="checkbox" name="flavor" value="Chocolate"
+                            onchange="filterProducts()"> Chocolate</label>
+                    <label style="cursor: pointer;"><input type="checkbox" name="flavor" value="Vanilla"
+                            onchange="filterProducts()"> Vanilla</label>
+                    <label style="cursor: pointer;"><input type="checkbox" name="flavor" value="Fruit"
+                            onchange="filterProducts()"> Fruit</label>
+                    <label style="cursor: pointer;"><input type="checkbox" name="flavor" value="Red Velvet"
+                            onchange="filterProducts()"> Red Velvet</label>
+                </div>
+            </div>
+
+            <!-- Gift Filter -->
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Special</label>
+                <label style="cursor: pointer;"><input type="checkbox" id="giftFilter" onchange="filterProducts()">
+                    Gifts Only</label>
+            </div>
+
+            <!-- Weight Filter -->
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Size/Weight</label>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="cursor: pointer;"><input type="checkbox" name="weight" value="250gm"
+                            onchange="filterProducts()"> 250gm</label>
+                    <label style="cursor: pointer;"><input type="checkbox" name="weight" value="500gm"
+                            onchange="filterProducts()"> 500gm</label>
+                    <label style="cursor: pointer;"><input type="checkbox" name="weight" value="1kg"
+                            onchange="filterProducts()"> 1kg</label>
+                    <label style="cursor: pointer;"><input type="checkbox" name="weight" value="1.5kg"
+                            onchange="filterProducts()"> 1.5kg</label>
+                    <label style="cursor: pointer;"><input type="checkbox" name="weight" value="2kg"
+                            onchange="filterProducts()"> 2kg</label>
+                    <label style="cursor: pointer;"><input type="checkbox" name="weight" value="3kg"
+                            onchange="filterProducts()"> 3kg</label>
+                </div>
+            </div>
+
+            <!-- Egg/Eggless (Moved to Sidebar) -->
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-weight: bold; margin-bottom: 0.5rem;">Preferences</label>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <label style="cursor: pointer;"><input type="radio" name="eggFilter" value="all" checked
+                            onchange="filterProducts()"> All</label>
+                    <label style="cursor: pointer;"><input type="radio" name="eggFilter" value="eggless"
+                            onchange="filterProducts()"> Eggless</label>
+                    <label style="cursor: pointer;"><input type="radio" name="eggFilter" value="with_egg"
+                            onchange="filterProducts()"> With Egg</label>
+                </div>
+            </div>
+
+            <button onclick="resetFilters()"
+                style="width: 100%; padding: 10px; background: #eee; border: none; border-radius: 5px; cursor: pointer; color: #666;">Reset
+                All</button>
+        </aside>
+
+        <!-- Main Content (Grid) -->
+        <div style="flex: 1;">
+            <div class="category-tabs"
+                style="display: flex; justify-content: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; position: sticky; top: 0px; z-index: 100; background: white; padding: 10px 0;">
+                <button onclick="setCategory('all')" class="btn active-category" data-cat="all"
+                    style="background: #d4af37; color: white; border: 1px solid #d4af37;">All</button>
+                <button onclick="setCategory('cake')" class="btn" data-cat="cake"
+                    style="background: white; color: #d4af37; border: 1px solid #d4af37;">Cakes</button>
+                <button onclick="setCategory('brownie')" class="btn" data-cat="brownie"
+                    style="background: white; color: #d4af37; border: 1px solid #d4af37;">Brownies</button>
+                <button onclick="setCategory('bento')" class="btn" data-cat="bento"
+                    style="background: white; color: #d4af37; border: 1px solid #d4af37;">Bento Cakes</button>
+                <button onclick="setCategory('customise cakes')" class="btn" data-cat="customise cakes"
+                    style="background: white; color: #d4af37; border: 1px solid #d4af37;">Customize Cakes</button>
+                <button onclick="setCategory('dream cake')" class="btn" data-cat="dream cake"
+                    style="background: white; color: #d4af37; border: 1px solid #d4af37;">Dream Cakes</button>
+                <button onclick="setCategory('gifts')" class="btn" data-cat="gifts"
+                    style="background: white; color: #d4af37; border: 1px solid #d4af37;">Gifts</button>
+            </div>
+
+            <style>
+                .card-img-top {
+                    height: 130px !important;
+                    /* Minimized size to maximize scanability */
+                }
+
+                .product-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 20px;
+                }
+
+                .fav-icon {
+                    position: absolute;
+                    top: 10px;
+                    right: 10px;
+                    background: white;
+                    border: none;
+                    border-radius: 50%;
+                    width: 30px;
+                    height: 30px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    z-index: 10;
+                    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                    color: #ddd;
+                    transition: all 0.3s ease;
+                }
+
+                .fav-icon.active {
+                    color: #ff4757;
+                }
+
+                .quick-add {
+                    background: #2c0e37;
+                    color: white;
+                    border: none;
+                    border-radius: 5px;
+                    width: 32px;
+                    height: 32px;
+                    cursor: pointer;
+                    transition: background 0.3s;
+                }
+
+                .quick-add:hover {
+                    background: #d4af37;
+                }
+
+                @media (max-width: 1200px) {
+                    .product-grid {
+                        grid-template-columns: repeat(3, 1fr);
+                    }
+                }
+
+                @media (max-width: 600px) {
+                    .product-grid {
+                        grid-template-columns: 1fr !important;
+                    }
+                }
+            </style>
+            <div class="product-grid" id="product-grid">
+                {% for product in products %}
+                <div class="card product-card" data-id="{{ product.id }}" data-category="{{ product.category|lower }}"
+                    data-price="{{ product.price }}" data-flavor="{{ product.flavor or 'none' }}"
+                    data-is-gift="{{ 'true' if product.is_gift else 'false' }}"
+                    data-eggless="{{ 'true' if product.is_eggless else 'false' }}"
+                    data-weight="{{ product.weight or 'none' }}" style="position: relative;">
+
+                    <!-- Favorite Toggle -->
+                    <button class="fav-icon"
+                        onclick='toggleFavorite(event, {{ product.id }}, {{ product.name|tojson }}, {{ product.image_url|tojson }}, {{ product.price }})'>
+                        <i class="fas fa-heart"></i>
+                    </button>
+
+                    <a href="{{ url_for('product_details', product_id=product.id) }}"
+                        style="text-decoration: none; color: inherit; display: block;">
+                        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="card-img-top"
+                            onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div
+                            style="display: none; height: 130px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); align-items: center; justify-content: center; flex-direction: column; padding: 10px; text-align: center; color: white; border-radius: 10px 10px 0 0;">
+                            <i class="fas fa-birthday-cake" style="font-size: 2rem; margin-bottom: 5px;"></i>
+                            <p style="margin: 0; font-size: 0.75rem; font-weight: bold;">Image Not Available</p>
+                            <p style="margin: 0; font-size: 0.65rem; opacity: 0.9;">We can make this cake for you!</p>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p>{{ product.description }}</p>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <p class="price">₹{{ product.price }}</p>
+                                <!-- Quick Add to Cart -->
+                                <button class="quick-add"
+                                    onclick='quickAddToCart(event, {{ product.id }}, {{ product.name|tojson }}, {{ product.image_url|tojson }}, {{ product.price }}, {{ (product.weight or "500g")|tojson }})'>
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </div>
+                            <span class="btn"
+                                style="width: 100%; display: block; margin-top: 10px; background-color: #d4af37; color: #2c0e37;">View
+                                Details &
+                                Order</span>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    let currentCategory = 'all';
+
+    document.addEventListener('DOMContentLoaded', function () {
+        filterProducts();
+
+        // Initialize favorite icons on load
+        if (typeof favs !== 'undefined') {
+            document.querySelectorAll('.fav-icon').forEach(btn => {
+                const card = btn.closest('.product-card');
+                const id = parseInt(card.getAttribute('data-id'));
+                if (favs.some(f => f.id === id)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+    });
+
+    function setCategory(category) {
+        currentCategory = category;
+
+        document.querySelectorAll('.category-tabs button').forEach(btn => {
+            const btnCat = btn.getAttribute('data-cat');
+            if (btnCat === category) {
+                btn.style.background = '#d4af37';
+                btn.style.color = 'white';
+            } else {
+                btn.style.background = 'white';
+                btn.style.color = '#d4af37';
+            }
+        });
+
+        filterProducts();
+    }
+
+    function filterProducts() {
+        const searchText = document.getElementById('searchInput').value.toLowerCase();
+        const eggFilter = document.querySelector('input[name="eggFilter"]:checked').value;
+        const priceSort = document.getElementById('priceSort').value;
+        const selectedFlavors = Array.from(document.querySelectorAll('input[name="flavor"]:checked')).map(el => el.value);
+        const selectedPriceRanges = Array.from(document.querySelectorAll('input[name="priceRange"]:checked')).map(el => el.value);
+        const selectedWeights = Array.from(document.querySelectorAll('input[name="weight"]:checked')).map(el => el.value);
+        const giftsOnly = document.getElementById('giftFilter').checked;
+
+        const grid = document.getElementById('product-grid');
+        const cards = Array.from(document.querySelectorAll('.product-card'));
+
+        cards.forEach(card => {
+            const title = card.querySelector('.card-title').innerText.toLowerCase();
+            const category = card.getAttribute('data-category');
+            const isEggless = card.getAttribute('data-eggless') === 'true';
+            const flavor = card.getAttribute('data-flavor');
+            const weight = card.getAttribute('data-weight');
+            const isGift = card.getAttribute('data-is-gift') === 'true';
+            const price = parseFloat(card.getAttribute('data-price'));
+
+            let matchesCategory = (currentCategory === 'all') || category.includes(currentCategory);
+            if (currentCategory === 'cake' && category.includes('bento')) matchesCategory = false;
+
+            const matchesSearch = title.includes(searchText);
+
+            let matchesEgg = true;
+            if (eggFilter === 'eggless') matchesEgg = isEggless;
+            if (eggFilter === 'with_egg') matchesEgg = !isEggless;
+
+            let matchesFlavor = selectedFlavors.length === 0 || selectedFlavors.includes(flavor);
+
+            let matchesPriceRange = true;
+            if (selectedPriceRanges.length > 0) {
+                matchesPriceRange = false;
+                selectedPriceRanges.forEach(range => {
+                    const parts = range.split('-');
+                    const min = Number(parts[0]);
+                    const max = parts[1] ? Number(parts[1]) : Infinity; // Handle "2000+" range
+                    if (price >= min && price <= max) {
+                        matchesPriceRange = true;
+                    }
+                });
+            }
+
+            let matchesGift = !giftsOnly || isGift;
+
+            let matchesWeight = selectedWeights.length === 0 || selectedWeights.includes(weight);
+
+            if (matchesCategory && matchesSearch && matchesEgg && matchesFlavor && matchesPriceRange && matchesGift && matchesWeight) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        if (priceSort === 'lowHigh') {
+            cards.sort((a, b) => parseFloat(a.getAttribute('data-price')) - parseFloat(b.getAttribute('data-price')));
+            cards.forEach(card => grid.appendChild(card));
+        }
+    }
+
+    function resetFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('priceSort').value = 'none';
+        document.querySelectorAll('input[name="flavor"]').forEach(el => el.checked = false);
+        document.querySelectorAll('input[name="priceRange"]').forEach(el => el.checked = false);
+        document.querySelectorAll('input[name="weight"]').forEach(el => el.checked = false);
+        document.getElementById('giftFilter').checked = false;
+        document.querySelector('input[name="eggFilter"][value="all"]').checked = true;
+        setCategory('all');
+    }
+</script>
+{% endblock %}

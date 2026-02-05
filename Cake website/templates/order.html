@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block title %}Place Order - Royal Cake Paradise{% endblock %}
+
+{% block content %}
+<section class="container">
+    <div class="form-container" style="margin-top: 3rem;">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Place Your Order</h2>
+
+        <div
+            style="background: #f8f8f8; padding: 1.5rem; border-radius: 5px; margin-bottom: 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem;">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}"
+                style="width: 150px; height: 150px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <div>
+                <h3 style="margin: 0; color: #2c0e37;">{{ product.name }}</h3>
+                <p style="color: #666; margin: 0.5rem 0;">{{ product.description }}</p>
+                <div style="display: flex; gap: 10px; justify-content: center; align-items: baseline;">
+                    <p class="price" id="price-display" data-base-price="{{ product.price }}"
+                        style="font-size: 1.5rem; color: #d4af37;">₹{{ product.price }}</p>
+                    <span style="color: #999; font-size: 0.9rem;">(Base Price)</span>
+                </div>
+            </div>
+        </div>
+
+        <form method="POST">
+            <h3
+                style="margin-top: 2rem; margin-bottom: 1rem; color: #2c0e37; border-bottom: 2px solid #d4af37; padding-bottom: 0.5rem;">
+                Delivery Address Details</h3>
+
+            <div class="form-group">
+                <label for="customer_name">Name *</label>
+                <input type="text" id="customer_name" name="customer_name" class="form-control" required
+                    placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label for="father_name">Father Name *</label>
+                <input type="text" id="father_name" name="father_name" class="form-control" required
+                    placeholder="S/O or D/O">
+            </div>
+
+            <div class="form-group">
+                <label for="door_no">Door No *</label>
+                <input type="text" id="door_no" name="door_no" class="form-control" required
+                    placeholder="House/Flat number">
+            </div>
+
+            <div class="form-group">
+                <label for="street">Street *</label>
+                <input type="text" id="street" name="street" class="form-control" required placeholder="Street name">
+            </div>
+
+            <div class="form-group">
+                <label for="post">Post *</label>
+                <input type="text" id="post" name="post" class="form-control" required placeholder="Post office">
+            </div>
+
+            <div class="form-group">
+                <label for="taluk">Taluk *</label>
+                <input type="text" id="taluk" name="taluk" class="form-control" required placeholder="Taluk">
+            </div>
+
+            <div class="form-group">
+                <label for="district">District *</label>
+                <input type="text" id="district" name="district" class="form-control" required placeholder="District">
+            </div>
+
+            <div class="form-group">
+                <label for="pincode">Pincode *</label>
+                <input type="text" id="pincode" name="pincode" class="form-control" required pattern="[0-9]{6}"
+                    placeholder="6-digit pincode" maxlength="6">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number 1 *</label>
+                <input type="tel" id="phone" name="phone" class="form-control" required pattern="[0-9]{10}"
+                    placeholder="10-digit mobile number" maxlength="10">
+            </div>
+
+            <div class="form-group">
+                <label for="phone2">Phone Number 2 (Optional)</label>
+                <input type="tel" id="phone2" name="phone2" class="form-control" pattern="[0-9]{10}"
+                    placeholder="Alternate mobile number" maxlength="10">
+            </div>
+
+            <div class="form-group">
+                <label>Select Weight</label>
+                <div style="display: flex; gap: 15px; margin-top: 5px; flex-wrap: wrap;">
+                    <label style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                        <input type="radio" name="weight" value="500g" checked onchange="updateTotal()">
+                        500g (Standard)
+                    </label>
+                    <label style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                        <input type="radio" name="weight" value="1kg" onchange="updateTotal()">
+                        1kg (2x Price)
+                    </label>
+                    <label style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                        <input type="radio" name="weight" value="2kg" onchange="updateTotal()">
+                        2kg (4x Price)
+                    </label>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <button type="button" onclick="adjustQty(-1)" class="btn btn-outline"
+                        style="padding: 5px 15px;">-</button>
+                    <input type="number" id="quantity" name="quantity" value="1" min="1" class="form-control"
+                        style="width: 80px; text-align: center;" readonly>
+                    <button type="button" onclick="adjustQty(1)" class="btn btn-outline"
+                        style="padding: 5px 15px;">+</button>
+                </div>
+            </div>
+
+            <script>
+                function adjustQty(change) {
+                    const qtyInput = document.getElementById('quantity');
+                    let newQty = parseInt(qtyInput.value) + change;
+                    if (newQty < 1) newQty = 1;
+                    qtyInput.value = newQty;
+                    updateTotal();
+                }
+
+                function updateTotal() {
+                    const qty = parseInt(document.getElementById('quantity').value);
+                    const weightOption = document.querySelector('input[name="weight"]:checked');
+                    let multiplier = 1;
+                    if (weightOption) {
+                        if (weightOption.value === '1kg') multiplier = 2;
+                        if (weightOption.value === '2kg') multiplier = 4;
+                    }
+
+                    const priceElement = document.getElementById('price-display');
+                    const unitPrice = parseFloat(priceElement.getAttribute('data-base-price'));
+                    const totalPrice = unitPrice * multiplier * qty;
+                    priceElement.innerText = '₹' + totalPrice.toFixed(1);
+                }
+
+                document.addEventListener('DOMContentLoaded', updateTotal);
+            </script>
+
+            <div class="form-group">
+                <label>Payment Method</label>
+                <div
+                    style="background: #fdf2f8; padding: 1.5rem; border: 2px dashed #d4af37; border-radius: 10px; margin-bottom: 1rem;">
+                    <p style="margin-bottom: 1rem; font-weight: bold; color: #2c0e37;">Pay via UPI (GPay / PhonePe /
+                        Paytm)</p>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <span
+                            style="font-size: 1.2rem; font-family: monospace; background: white; padding: 0.5rem 1rem; border-radius: 5px; border: 1px solid #ddd;">7305370248</span>
+                        <span style="color: #28a745; font-weight: bold;">(Hanithashree Manikandan)</span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                        <p style="font-weight: bold; color: #2c0e37; margin-bottom: 0.5rem;">Payment Confirmation *</p>
+
+                        <label
+                            style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; padding: 0.8rem; background: #e8f5e9; border-radius: 5px; border: 2px solid #4caf50;">
+                            <input type="radio" name="payment_status" value="Paid" required style="margin-top: 3px;">
+                            <div>
+                                <span style="font-weight: bold; color: #2c0e37;">✅ I have already paid via UPI</span>
+                                <p style="margin: 0.3rem 0 0 0; font-size: 0.85rem; color: #666;">
+                                    📸 <strong>Important:</strong> Please send your payment screenshot via WhatsApp
+                                    after placing this order
+                                </p>
+                            </div>
+                        </label>
+
+                        <label
+                            style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; padding: 0.8rem; background: #fff3e0; border-radius: 5px; border: 2px solid #ff9800;">
+                            <input type="radio" name="payment_status" value="Not Paid - Will Pay Later"
+                                style="margin-top: 3px;">
+                            <div>
+                                <span style="font-weight: bold; color: #2c0e37;">⏳ I will pay later</span>
+                                <p style="margin: 0.3rem 0 0 0; font-size: 0.85rem; color: #666;">I will make payment
+                                    before delivery</p>
+                            </div>
+                        </label>
+
+                        <label
+                            style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; padding: 0.8rem; background: #fce4ec; border-radius: 5px; border: 2px solid #e91e63;">
+                            <input type="radio" name="payment_status" value="Cash on Delivery" style="margin-top: 3px;">
+                            <div>
+                                <span style="font-weight: bold; color: #2c0e37;">💵 Cash on Delivery</span>
+                                <p style="margin: 0.3rem 0 0 0; font-size: 0.85rem; color: #666;">I will pay in cash
+                                    when I receive the order</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; background-color: #d4af37; color: #2c0e37;">Confirm
+                Order</button>
+            <a href="{{ url_for('product_details', product_id=product.id) }}"
+                style="display: block; text-align: center; margin-top: 1rem; color: #666; text-decoration: none;">Cancel</a>
+        </form>
+
+    </div>
+</section>
+{% endblock %}

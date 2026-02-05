@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}My Wishlist - Royal Cake Paradise{% endblock %}
+
+{% block content %}
+<section class="container" style="margin-top: 3rem;">
+    <h2 style="text-align: center; color: #2c0e37; margin-bottom: 2rem;">My Wishlist</h2>
+
+    <div id="fav-list" class="product-grid">
+        <!-- Favorites will be injected here -->
+    </div>
+
+    <div id="no-favs" style="text-align: center; display: none; margin-top: 4rem;">
+        <i class="fas fa-heart-broken" style="font-size: 4rem; color: #ddd; margin-bottom: 1rem;"></i>
+        <h3>You haven't saved any favorites yet!</h3>
+        <p>Go to the <a href="{{ url_for('menu') }}" style="color: #d4af37; font-weight: bold;">Menu</a> and click the
+            heart icon on any cake.</p>
+    </div>
+</section>
+
+<style>
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    @media (max-width: 1200px) {
+        .product-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 900px) {
+        .product-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .product-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function renderFavs() {
+        const container = document.getElementById('fav-list');
+        const emptyState = document.getElementById('no-favs');
+
+        if (favs.length === 0) {
+            container.style.display = 'none';
+            emptyState.style.display = 'block';
+            return;
+        }
+
+        container.style.display = 'grid';
+        emptyState.style.display = 'none';
+        container.innerHTML = '';
+
+        favs.forEach(item => {
+            container.innerHTML += `
+                <div class="card product-card">
+                    <img src="${item.image}" alt="${item.name}" class="card-img-top" style="height: 160px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">${item.name}</h5>
+                        <p class="price">₹${item.price}</p>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <button class="btn" onclick="quickAddToCart(event, ${item.id}, '${item.name}', '${item.image}', ${item.price}, '500g')" style="flex: 1; padding: 8px;">Add to Cart</button>
+                            <button class="btn btn-outline" onclick="removeFavorite(${item.id})" style="padding: 8px;"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function removeFavorite(id) {
+        favs = favs.filter(f => f.id !== id);
+        localStorage.setItem('cake_favs', JSON.stringify(favs));
+        renderFavs();
+        updateBadges();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderFavs);
+</script>
+{% endblock %}
